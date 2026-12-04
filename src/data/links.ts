@@ -1,5 +1,6 @@
-// Profile links. Brightline Growth URL still needed from Kyle.
+// Profile links.
 export const LINKS = [
+  { label: 'Brightline Growth', href: 'https://brightlinegrowth.com/?utm_source=kylepetzinger.com&utm_medium=referral&utm_campaign=personal_site' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kylepetz' },
   { label: 'X', href: 'https://www.x.com/kylepetz' },
   { label: 'Instagram', href: 'https://www.instagram.com/kylepetz' },
