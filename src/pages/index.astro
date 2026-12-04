@@ -15,32 +15,25 @@ const updated = feed[0]?.data.date.toLocaleDateString('en-US', { month: 'short',
   <div class="home">
     <div class="home-side">
       <section class="profile">
-        <h1>Kyle Petzinger</h1>
-        <div class="profile-row">
-          <img class="profile-photo" src="/assets/images/Kyle-Petzinger-Headshot.jpg" alt="Kyle Petzinger" width="150" height="150" />
-          <div class="profile-facts">
-            <p class="headline">Senior Performance Marketing Leader</p>
-            <p class="online">Online Now!</p>
-            {updated && <p class="small">Last updated: {updated}</p>}
-          </div>
+        <img class="profile-photo" src="/assets/images/Kyle-Petzinger-Headshot.jpg" alt="Kyle Petzinger" width="96" height="96" />
+        <div class="profile-facts">
+          <h1>Kyle Petzinger</h1>
+          <p>Senior Performance Marketing Leader</p>
+          {updated && <p class="small">Updated {updated}</p>}
         </div>
       </section>
 
-      <section class="box links">
-        <h2 class="box-title">Kyle's Top {LINKS.length}</h2>
-        <div class="box-body">
-          <p class="top8-count"><b>Kyle has <span>{LINKS.length}</span> links.</b> Find him everywhere else.</p>
-          <ul class="top8-grid">
-            {LINKS.map((l) => (
-              <li><a href={l.href} rel="noopener"><span class="tile" aria-hidden="true" style={`background:${l.bg};color:${l.fg}`}>{l.tile}</span><span class="tile-label">{l.label}</span></a></li>
-            ))}
-          </ul>
-        </div>
+      <section class="links">
+        <h2 class="band">Links</h2>
+        <ul class="link-list">
+          {LINKS.map((l) => <li><a href={l.href} rel="noopener">{l.label}</a></li>)}
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
       </section>
 
       {now.length > 0 && (
         <section class="now">
-          <h2 class="bar">Kyle is currently…</h2>
+          <h2 class="band">Currently</h2>
           <dl>
             {now.map((i) => (
               <>
@@ -54,12 +47,10 @@ const updated = feed[0]?.data.date.toLocaleDateString('en-US', { month: 'short',
     </div>
 
     <section class="feed latest">
-      <h2 class="bar bar-orange">Kyle's Latest Picks</h2>
+      <h2 class="band">Latest</h2>
       <FeedTabs current="all" />
-      <div class="feed-list">
-        {latest.map((item) => <FeedItem item={item} />)}
-      </div>
-      <a class="more" href="/feed/">View all of Kyle's picks &raquo;</a>
+      {latest.map((item) => <FeedItem item={item} />)}
+      <a class="more" href="/feed/">See everything &raquo;</a>
     </section>
   </div>
 </Base>

@@ -14,10 +14,8 @@ const feed = (await getFeed()).filter((i) => i.data.type === type);
 ---
 <Base title={`${TYPE_LABELS[type!].label} · Kyle Petzinger`}>
   <section class="feed">
-    <h1 class="bar bar-orange">Kyle's Picks: {TYPE_LABELS[type!].label}</h1>
+    <h1 class="band">{TYPE_LABELS[type!].label}</h1>
     <FeedTabs current={type} />
-    <div class="feed-list">
-      {feed.length ? feed.map((item) => <FeedItem item={item} />) : <p class="empty">Nothing here yet. Kyle is working on it.</p>}
-    </div>
+      {feed.length ? feed.map((item) => <FeedItem item={item} />) : <p class="empty">Nothing here yet.</p>}
   </section>
 </Base>

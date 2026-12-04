@@ -7,10 +7,8 @@ const feed = await getFeed();
 ---
 <Base title="Feed · Kyle Petzinger">
   <section class="feed">
-    <h1 class="bar bar-orange">All of Kyle's Picks</h1>
+    <h1 class="band">Everything</h1>
     <FeedTabs current="all" />
-    <div class="feed-list">
       {feed.map((item) => <FeedItem item={item} />)}
-    </div>
   </section>
 </Base>
