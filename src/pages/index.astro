@@ -9,31 +9,33 @@ import { TYPE_LABELS } from '../data/types';
 const feed = await getFeed();
 const now = feed.filter((i) => i.data.now);
 const latest = feed.slice(0, 10);
-const updated = feed[0]?.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const burned = feed[0]?.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+// Right-hand side of each liner-note line: where the link goes.
+const where = (href: string) => (href.startsWith('http') ? new URL(href).hostname.replace(/^www\./, '') : href.endsWith('.pdf') ? 'pdf' : 'right here');
 ---
 <Base>
   <div class="home">
     <div class="home-side">
       <section class="profile">
-        <img class="profile-photo" src="/assets/images/Kyle-Petzinger-Headshot.jpg" alt="Kyle Petzinger" width="96" height="96" />
+        <img class="cover" src="/assets/images/Kyle-Petzinger-Headshot.jpg" alt="Kyle Petzinger" width="112" height="112" />
         <div class="profile-facts">
           <h1>Kyle Petzinger</h1>
           <p>Senior Performance Marketing Leader</p>
-          {updated && <p class="small">Updated {updated}</p>}
+          {burned && <p class="caption">Burned {burned}</p>}
         </div>
       </section>
 
       <section class="links">
-        <h2 class="band">Links</h2>
-        <ul class="link-list">
-          {LINKS.map((l) => <li><a href={l.href} rel="noopener">{l.label}</a></li>)}
-          <li><a href="/contact/">Contact</a></li>
+        <h2 class="scrawl">liner notes</h2>
+        <ul class="liner">
+          {LINKS.map((l) => <li><a href={l.href} rel="noopener">{l.label}<span class="where">{where(l.href)}</span></a></li>)}
+          <li><a href="/contact/">Say hi<span class="where">right here</span></a></li>
         </ul>
       </section>
 
       {now.length > 0 && (
         <section class="now">
-          <h2 class="band">Currently</h2>
+          <h2 class="scrawl">on repeat</h2>
           <dl>
             {now.map((i) => (
               <>
@@ -46,11 +48,16 @@ const updated = feed[0]?.data.date.toLocaleDateString('en-US', { month: 'short',
       )}
     </div>
 
-    <section class="feed latest">
-      <h2 class="band">Latest</h2>
+    <section class="sleeve latest">
+      <div class="sleeve-head">
+        <h2 class="scrawl">the tracklist</h2>
+        <span class="caption">latest picks</span>
+      </div>
       <FeedTabs current="all" />
-      {latest.map((item) => <FeedItem item={item} />)}
-      <a class="more" href="/feed/">See everything &raquo;</a>
+      <ol class="tracks">
+        {latest.map((item) => <FeedItem item={item} />)}
+      </ol>
+      <a class="more" href="/feed/">every track &raquo;</a>
     </section>
   </div>
 </Base>

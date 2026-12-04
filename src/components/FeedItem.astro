@@ -5,19 +5,18 @@ interface Props { item: Item }
 const { item } = Astro.props;
 const { data, preview, rendered } = item;
 ---
-<article class="feed-item" data-type={data.type}>
-  <div class="feed-body">
-    <p class="feed-meta">
-      <b>{TYPE_LABELS[data.type].label}</b> ·
-      <time datetime={data.date.toISOString()}>{data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>
-    </p>
+<li class="track" data-type={data.type}>
+  <div class="track-body">
     {data.url && (
-      <a class="feed-title" href={data.url} data-feed-link data-type={data.type} rel="noopener" target="_blank">{preview.title}</a>
+      <a class="track-title" href={data.url} data-feed-link data-type={data.type} rel="noopener" target="_blank">{preview.title}</a>
     )}
-    {data.url && preview.site && <span class="feed-site">{preview.site}</span>}
     {rendered?.html && <div class="note" set:html={rendered.html} />}
+    <p class="caption">
+      {TYPE_LABELS[data.type].label}{' / '}<time datetime={data.date.toISOString()}>{data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>
+      {data.url && preview.site && <> / {preview.site}</>}
+    </p>
   </div>
   {data.url && preview.image && (
-    <img class="feed-thumb" src={preview.image} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />
+    <img class="track-thumb" src={preview.image} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />
   )}
-</article>
+</li>

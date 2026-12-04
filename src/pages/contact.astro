@@ -1,15 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Contact · Kyle Petzinger">
-  <section class="narrow">
-    <h1 class="band">Contact</h1>
+<Base title="Say hi · Kyle Petzinger">
+  <section class="sleeve narrow">
+    <div class="sleeve-head">
+      <h1 class="scrawl">say hi</h1>
+      <span class="caption">goes straight to Kyle</span>
+    </div>
     <!-- Placeholder: the Worker endpoint + email delivery + Turnstile spam check land in a follow-up. -->
     <form class="contact-form" method="post" action="/api/contact">
-      <label>Name <input name="name" required autocomplete="name" /></label>
-      <label>Email <input name="email" type="email" required autocomplete="email" /></label>
-      <label>Message <textarea name="message" required rows="6"></textarea></label>
-      <button type="submit" disabled>Send (coming soon)</button>
+      <label><span class="caption">Name</span><input name="name" required autocomplete="name" /></label>
+      <label><span class="caption">Email</span><input name="email" type="email" required autocomplete="email" /></label>
+      <label><span class="caption">Message</span><textarea name="message" required rows="6"></textarea></label>
+      <button type="submit" disabled>send (coming soon)</button>
     </form>
   </section>
 </Base>
