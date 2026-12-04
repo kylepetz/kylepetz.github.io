@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import FeedItem from '../../components/FeedItem.astro';
+import { getFeed } from '../../lib/feed';
+import { TYPES } from '../../content.config';
+import { TYPE_LABELS } from '../../data/types';
+
+export function getStaticPaths() {
+  return TYPES.map((type) => ({ params: { type } }));
+}
+const { type } = Astro.params;
+const feed = (await getFeed()).filter((i) => i.data.type === type);
+---
+<Base title={`${TYPE_LABELS[type!].label} · Kyle Petzinger`}>
+  <h1>{TYPE_LABELS[type!].label}</h1>
+  <p><a href="/feed/">← All</a></p>
+  {feed.length ? feed.map((item) => <FeedItem item={item} />) : <p>Nothing here yet.</p>}
+</Base>

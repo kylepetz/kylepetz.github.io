@@ -1,0 +1,19 @@
+{
+  "name": "kylepetzinger-com",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "unfurl": "node scripts/unfurl.mjs",
+    "build": "node scripts/unfurl.mjs && astro build",
+    "preview": "astro preview",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}
