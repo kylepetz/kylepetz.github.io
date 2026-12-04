@@ -18,6 +18,8 @@ now: false                         # true = show in the "Currently…" box
 Optional note.
 ```
 
+From your phone: the **Post to my site** share-sheet shortcut does this for you. Setup: [docs/share-shortcut.md](docs/share-shortcut.md).
+
 On build, `scripts/unfurl.mjs` fetches each new URL's title, image and site name into
 `src/data/previews.json` (commit it to avoid re-fetching).
 
