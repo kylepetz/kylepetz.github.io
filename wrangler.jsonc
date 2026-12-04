@@ -1,9 +1,16 @@
 {
-  // Static site on Cloudflare Workers. Build: `npm run build`. Deploy: `npx wrangler deploy`.
+  // Static site + contact-form Worker on Cloudflare.
+  // Build: `npm run build`. Deploy: `npx wrangler deploy`.
   "name": "kylepetzinger-com",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
 }
