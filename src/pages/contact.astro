@@ -1,13 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 <Base title="Contact · Kyle Petzinger">
   <h1>Contact</h1>
-  <!-- Placeholder: the Worker endpoint + email delivery + Turnstile spam check land in a follow-up. -->
-  <form method="post" action="/api/contact">
-    <label>Name <input name="name" required autocomplete="name" /></label>
-    <label>Email <input name="email" type="email" required autocomplete="email" /></label>
-    <label>Message <textarea name="message" required rows="6"></textarea></label>
-    <button type="submit" disabled>Send (coming soon)</button>
+  <p id="contact-status" role="status" hidden></p>
+  <form id="contact-form" method="post" action="/api/contact">
+    <label>Name <input name="name" required maxlength="100" autocomplete="name" /></label>
+    <label>Email <input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
+    <label>Message <textarea name="message" required maxlength="5000" rows="6"></textarea></label>
+    <!-- Honeypot: hidden from people, tempting to bots. -->
+    <label hidden aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+    {siteKey && <div class="cf-turnstile" data-sitekey={siteKey}></div>}
+    <button type="submit">Send</button>
   </form>
+  {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <script is:inline>
+    (() => {
+      const status = document.getElementById('contact-status');
+      const form = document.getElementById('contact-form');
+      const MESSAGES = {
+        sent: "Thanks! Your message is on its way. I'll get back to you soon.",
+        invalid: 'Please fill in your name, a valid email and a message.',
+        spam: "The spam check didn't pass. Please try again.",
+        unavailable: "The contact form isn't switched on yet. Try me on LinkedIn for now.",
+        send: "Something went wrong sending that. Please try again in a bit.",
+      };
+      const show = (key, ok) => {
+        status.textContent = MESSAGES[key] || MESSAGES.send;
+        status.dataset.state = ok ? 'ok' : 'error';
+        status.hidden = false;
+      };
+      const params = new URLSearchParams(location.search);
+      if (params.has('sent')) { show('sent', true); form.hidden = true; }
+      else if (params.has('error')) show(params.get('error'), false);
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const button = form.querySelector('button');
+        button.disabled = true;
+        try {
+          const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });
+          const data = await res.json();
+          if (data.ok) { show('sent', true); form.hidden = true; window.posthog?.capture?.('contact_submitted'); }
+          else { show(data.error, false); window.turnstile?.reset?.(); }
+        } catch { show('send', false); }
+        button.disabled = false;
+      });
+    })();
+  </script>
 </Base>
