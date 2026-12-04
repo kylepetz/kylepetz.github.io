@@ -1,0 +1,38 @@
+---
+// Structural skeleton only. Visual design (mid-2000s throwback) is owned by the design thread.
+interface Props { title?: string; description?: string }
+const { title = 'Kyle Petzinger', description = "Kyle Petzinger: links, and what I'm reading, watching and listening to." } = Astro.props;
+const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/assets/images/favicon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Kyle Petzinger" href="/rss.xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/assets/images/Kyle-Petzinger-Headshot.jpg" />
+    {posthogKey && (
+      <script is:inline define:vars={{ posthogKey }}>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init(posthogKey, { api_host: 'https://us.i.posthog.com', person_profiles: 'identified_only' });
+        document.addEventListener('click', (e) => {
+          const a = e.target.closest('a[data-feed-link]');
+          if (a) posthog.capture('feed_link_click', { url: a.href, type: a.dataset.type });
+        });
+      </script>
+    )}
+  </head>
+  <body>
+    <header>
+      <a href="/">Kyle Petzinger</a>
+      <nav><a href="/">Home</a> · <a href="/feed/">Feed</a> · <a href="/contact/">Contact</a></nav>
+    </header>
+    <main><slot /></main>
+    <footer><a href="/rss.xml">RSS</a></footer>
+  </body>
+</html>

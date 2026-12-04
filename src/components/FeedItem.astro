@@ -1,0 +1,21 @@
+---
+import type { Item } from '../lib/feed';
+import { TYPE_LABELS } from '../data/types';
+interface Props { item: Item }
+const { item } = Astro.props;
+const { data, preview, rendered } = item;
+---
+<article class="feed-item" data-type={data.type}>
+  <p class="meta">
+    <span class="type">{TYPE_LABELS[data.type].label}</span> ·
+    <time datetime={data.date.toISOString()}>{data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>
+  </p>
+  {data.url && (
+    <a class="preview" href={data.url} data-feed-link data-type={data.type} rel="noopener" target="_blank">
+      {preview.image && <img src={preview.image} alt="" loading="lazy" referrerpolicy="no-referrer" />}
+      <strong>{preview.title}</strong>
+      {preview.site && <span class="site">{preview.site}</span>}
+    </a>
+  )}
+  {rendered?.html && <div class="note" set:html={rendered.html} />}
+</article>
