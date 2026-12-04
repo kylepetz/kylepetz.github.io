@@ -1,7 +1,9 @@
 ---
-// Structural skeleton only. Visual design (mid-2000s throwback) is owned by the design thread.
+// Shell for every page. The look lives in src/styles/retro.css.
+import '../styles/retro.css';
 interface Props { title?: string; description?: string }
 const { title = 'Kyle Petzinger', description = "Kyle Petzinger: links, and what I'm reading, watching and listening to." } = Astro.props;
+const path = Astro.url.pathname;
 const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY;
 ---
 <!doctype html>
@@ -28,11 +30,21 @@ const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY;
     )}
   </head>
   <body>
-    <header>
-      <a href="/">Kyle Petzinger</a>
-      <nav><a href="/">Home</a> · <a href="/feed/">Feed</a> · <a href="/contact/">Contact</a></nav>
-    </header>
-    <main><slot /></main>
-    <footer><a href="/rss.xml">RSS</a></footer>
+    <div class="page">
+      <header>
+        <div class="masthead">
+          <a class="brand" href="/">kylepetzinger<span>.com</span></a>
+          <span class="tagline">a place for links</span>
+        </div>
+        <nav class="mainnav" aria-label="Site">
+          <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
+          <a href="/feed/" aria-current={path.startsWith('/feed') ? 'page' : undefined}>Picks</a>
+          <a href="/contact/" aria-current={path.startsWith('/contact') ? 'page' : undefined}>Message</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </header>
+      <main><slot /></main>
+      <footer class="footer">&copy; {new Date().getFullYear()} Kyle Petzinger. Best viewed on whatever you have. <a href="/rss.xml">RSS</a></footer>
+    </div>
   </body>
 </html>

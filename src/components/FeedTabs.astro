@@ -1,0 +1,12 @@
+---
+import { TYPES } from '../content.config';
+import { TYPE_LABELS } from '../data/types';
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<nav class="tabs" aria-label="Filter picks by type">
+  <a href="/feed/" aria-current={current === 'all' ? 'page' : undefined}>All</a>
+  {TYPES.map((t) => (
+    <a href={`/feed/${t}/`} aria-current={current === t ? 'page' : undefined}>{TYPE_LABELS[t].label}</a>
+  ))}
+</nav>

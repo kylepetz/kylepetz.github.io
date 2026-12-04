@@ -4,18 +4,21 @@ import { TYPE_LABELS } from '../data/types';
 interface Props { item: Item }
 const { item } = Astro.props;
 const { data, preview, rendered } = item;
+const fmt = (o: Intl.DateTimeFormatOptions) => data.date.toLocaleDateString('en-US', { ...o, timeZone: 'UTC' });
 ---
 <article class="feed-item" data-type={data.type}>
-  <p class="meta">
-    <span class="type">{TYPE_LABELS[data.type].label}</span> ·
-    <time datetime={data.date.toISOString()}>{data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>
-  </p>
-  {data.url && (
-    <a class="preview" href={data.url} data-feed-link data-type={data.type} rel="noopener" target="_blank">
-      {preview.image && <img src={preview.image} alt="" loading="lazy" referrerpolicy="no-referrer" />}
-      <strong>{preview.title}</strong>
-      {preview.site && <span class="site">{preview.site}</span>}
-    </a>
+  <div class="badge">
+    <b>{TYPE_LABELS[data.type].short}</b>
+    <time datetime={data.date.toISOString()} title={fmt({ month: 'long', day: 'numeric', year: 'numeric' })}>{fmt({ month: 'short', day: 'numeric' })}</time>
+  </div>
+  <div class="feed-body">
+    {data.url && (
+      <a class="feed-title" href={data.url} data-feed-link data-type={data.type} rel="noopener" target="_blank">{preview.title}</a>
+    )}
+    {data.url && preview.site && <span class="feed-site">{preview.site}</span>}
+    {rendered?.html && <div class="note" set:html={rendered.html} />}
+  </div>
+  {data.url && preview.image && (
+    <img class="feed-thumb" src={preview.image} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />
   )}
-  {rendered?.html && <div class="note" set:html={rendered.html} />}
 </article>
