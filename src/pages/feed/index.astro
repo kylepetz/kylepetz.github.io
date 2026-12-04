@@ -1,16 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 import FeedItem from '../../components/FeedItem.astro';
+import FeedTabs from '../../components/FeedTabs.astro';
 import { getFeed } from '../../lib/feed';
-import { TYPES } from '../../content.config';
-import { TYPE_LABELS } from '../../data/types';
 const feed = await getFeed();
 ---
-<Base title="Feed · Kyle Petzinger">
-  <h1>Everything</h1>
-  <nav class="filters">
-    <a href="/feed/">All</a>
-    {TYPES.map((t) => <a href={`/feed/${t}/`}>{TYPE_LABELS[t].label}</a>)}
-  </nav>
-  {feed.map((item) => <FeedItem item={item} />)}
+<Base title="Tracklist · Kyle Petzinger">
+  <section class="sleeve">
+    <div class="sleeve-head">
+      <h1 class="scrawl">every track</h1>
+      <span class="caption">newest first</span>
+    </div>
+    <FeedTabs current="all" />
+    <ol class="tracks">
+      {feed.map((item) => <FeedItem item={item} />)}
+    </ol>
+  </section>
 </Base>

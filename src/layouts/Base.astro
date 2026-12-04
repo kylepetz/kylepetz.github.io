@@ -1,7 +1,9 @@
 ---
-// Structural skeleton only. Visual design (mid-2000s throwback) is owned by the design thread.
+// Shell for every page. The look lives in src/styles/mixcd.css.
+import '../styles/mixcd.css';
 interface Props { title?: string; description?: string }
 const { title = 'Kyle Petzinger', description = "Kyle Petzinger: links, and what I'm reading, watching and listening to." } = Astro.props;
+const path = Astro.url.pathname;
 const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY;
 ---
 <!doctype html>
@@ -13,6 +15,9 @@ const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY;
     <meta name="description" content={description} />
     <link rel="icon" href="/assets/images/favicon.png" />
     <link rel="alternate" type="application/rss+xml" title="Kyle Petzinger" href="/rss.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&display=swap" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="/assets/images/Kyle-Petzinger-Headshot.jpg" />
@@ -28,11 +33,20 @@ const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY;
     )}
   </head>
   <body>
-    <header>
-      <a href="/">Kyle Petzinger</a>
-      <nav><a href="/">Home</a> · <a href="/feed/">Feed</a> · <a href="/contact/">Contact</a></nav>
-    </header>
-    <main><slot /></main>
-    <footer><a href="/rss.xml">RSS</a></footer>
+    <div class="page">
+      <header class="masthead">
+        <a class="brand" href="/">kyle's mix</a>
+        <nav class="mainnav" aria-label="Site">
+          <a href="/" aria-current={path === '/' ? 'page' : undefined}>home</a>
+          <a href="/feed/" aria-current={path.startsWith('/feed') ? 'page' : undefined}>tracklist</a>
+          <a href="/contact/" aria-current={path.startsWith('/contact') ? 'page' : undefined}>say hi</a>
+        </nav>
+      </header>
+      <main><slot /></main>
+      <footer class="footer">
+        <span>&copy; {new Date().getFullYear()} Kyle Petzinger / <a href="/rss.xml">RSS</a></span>
+        <span class="warn">do not scratch.</span>
+      </footer>
+    </div>
   </body>
 </html>
