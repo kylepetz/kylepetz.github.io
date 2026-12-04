@@ -33,7 +33,7 @@ npm run build    # unfurl + build to dist/
 
 Cloudflare dashboard → Workers & Pages → Create → Import a repository → this repo.
 Build command `npm run build`, deploy command `npx wrangler deploy` (config in `wrangler.jsonc`).
-Optional env var `PUBLIC_POSTHOG_KEY` turns on analytics and feed click tracking.
+`PUBLIC_POSTHOG_KEY` in `.env.production` (a public value) turns on analytics and feed click tracking.
 
 `public/isryandayfired/` is served unchanged at `/isryandayfired/`.
 
@@ -48,8 +48,8 @@ Set these in Cloudflare → `kylepetzinger-com` → Settings:
 |---|---|---|
 | `RESEND_API_KEY` | Secret (runtime) | Resend API key |
 | `CONTACT_TO` | Secret (runtime) | Inbox that receives messages |
-| `CONTACT_FROM` | Variable (runtime) | e.g. `Kyle's site <contact@send.kylepetzinger.com>` (domain verified in Resend) |
+| `CONTACT_FROM` | Set in `wrangler.jsonc` `vars` (not the dashboard: deploys overwrite dashboard variables) | `Kyle's site <contact@send.kylepetzinger.com>` |
 | `TURNSTILE_SECRET_KEY` | Secret (runtime) | Turnstile widget secret |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Build variable | Turnstile widget site key |
+| `PUBLIC_TURNSTILE_SITE_KEY` | `.env.production` in the repo (public value) | Turnstile widget site key |
 
 Verify a **subdomain** such as `send.kylepetzinger.com` in Resend so the root domain's Google mail (MX) records stay untouched.

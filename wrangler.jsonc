@@ -13,6 +13,12 @@
     "run_worker_first": ["/api/*"]
   },
   "observability": { "enabled": true },
+  // Public, non-secret settings. Kept here (not the dashboard) because each deploy
+  // replaces dashboard plain-text variables with what this file says.
+  // Secrets (RESEND_API_KEY, TURNSTILE_SECRET_KEY, CONTACT_TO) live in the dashboard.
+  "vars": {
+    "CONTACT_FROM": "Kyle's site <contact@send.kylepetzinger.com>"
+  },
   // Required by `wrangler preview`, which Workers Builds runs for non-production branches.
   "previews": {}
 }
