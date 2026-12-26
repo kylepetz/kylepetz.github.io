@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import headshot from '../assets/headshot.jpg';
 import Base from '../layouts/Base.astro';
 import FeedItem from '../components/FeedItem.astro';
 import FeedTabs from '../components/FeedTabs.astro';
@@ -17,7 +19,7 @@ const where = (href: string) => (href.startsWith('http') ? new URL(href).hostnam
   <div class="home">
     <div class="home-side">
       <section class="profile">
-        <img class="cover" src="/assets/images/Kyle-Petzinger-Headshot.jpg" alt="Kyle Petzinger" width="112" height="112" />
+        <Image class="cover" src={headshot} alt="Kyle Petzinger" width={112} height={112} widths={[112, 224, 336, 400]} sizes="(min-width: 800px) 200px, 112px" quality={80} loading="eager" fetchpriority="high" />
         <div class="profile-facts">
           <h1>Kyle Petzinger</h1>
           <p>Senior Performance Marketing Leader</p>
