@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import FeedItem from '../../components/FeedItem.astro';
+import FeedTabs from '../../components/FeedTabs.astro';
 import { getFeed } from '../../lib/feed';
 import { TYPES } from '../../content.config';
 import { TYPE_LABELS } from '../../data/types';
@@ -12,7 +13,14 @@ const { type } = Astro.params;
 const feed = (await getFeed()).filter((i) => i.data.type === type);
 ---
 <Base title={`${TYPE_LABELS[type!].label} · Kyle Petzinger`}>
-  <h1>{TYPE_LABELS[type!].label}</h1>
-  <p><a href="/feed/">← All</a></p>
-  {feed.length ? feed.map((item) => <FeedItem item={item} />) : <p>Nothing here yet.</p>}
+  <section class="sleeve">
+    <div class="sleeve-head">
+      <h1 class="scrawl">{TYPE_LABELS[type!].label.toLowerCase()}</h1>
+      <span class="caption">newest first</span>
+    </div>
+    <FeedTabs current={type} />
+    {feed.length
+      ? <ol class="tracks">{feed.map((item) => <FeedItem item={item} />)}</ol>
+      : <p class="empty">Blank disc. Nothing burned here yet.</p>}
+  </section>
 </Base>

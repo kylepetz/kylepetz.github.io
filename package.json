@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
+    "@fontsource/courier-prime": "^6.0.0",
+    "@fontsource/permanent-marker": "^6.0.0",
     "astro": "^7.4.14"
   },
   "devDependencies": {
