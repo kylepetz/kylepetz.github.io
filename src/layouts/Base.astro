@@ -1,6 +1,11 @@
 ---
 // Shell for every page. The look lives in src/styles/mixcd.css.
+import '../styles/fonts.css';
 import '../styles/mixcd.css';
+// The three fonts every page uses above the fold, fetched early.
+import marker from '@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2?url';
+import type400 from '@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2?url';
+import type700 from '@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2?url';
 interface Props { title?: string; description?: string }
 const { title = 'Kyle Petzinger', description = "Kyle Petzinger: links, and what I'm reading, watching and listening to." } = Astro.props;
 const path = Astro.url.pathname;
@@ -13,11 +18,9 @@ const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/assets/images/favicon.png" />
+    <link rel="icon" href="/assets/images/favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="alternate" type="application/rss+xml" title="Kyle Petzinger" href="/rss.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&display=swap" />
+    {[marker, type400, type700].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="/assets/images/Kyle-Petzinger-Headshot.jpg" />
